@@ -551,57 +551,54 @@
           ["mfa  failed attempts 2 of 5", 0],
           ["deploy  patch release rolled out to k8s", 1],
         ];
+
         var SKILLS = [
           [
-            "Languages",
+            "Java",
             [
               "Java 8/17/21",
               "Core Java",
-              "OOPs",
+              "Object-Oriented Design",
               "Collections",
+              "Concurrency",
               "Multithreading",
-              "SQL",
             ],
           ],
           [
             "Backend",
             [
               "Spring Boot",
-              "Spring MVC",
-              "Spring Data JPA",
-              "Java EE",
-              "REST APIs",
+              "Spring Security",
+              "JPA/Hibernate",
               "Microservices",
-              "Event-driven design",
+              "REST APIs",
             ],
           ],
           [
-            "Data",
-            [
-              "MySQL",
-              "PostgreSQL",
-              "MS SQL",
-              "MongoDB",
-              "Stored procedures",
-              "Redis",
-            ],
+            "Messaging",
+            ["Apache Kafka", "RabbitMQ", "Event-Driven Architecture"],
           ],
-          ["Messaging", ["Apache Kafka", "RabbitMQ"]],
-          ["Security", ["Spring Security", "JWT", "RBAC", "MFA"]],
+          ["Frontend", ["React.js", "Hooks", "State Management", "JavaScript"]],
           [
             "Cloud and DevOps",
-            ["AWS", "Docker", "Kubernetes", "Jenkins", "CI/CD"],
+            ["AWS EC2", "S3", "Lambda", "IAM", "Docker", "Jenkins", "CI/CD"],
           ],
+          ["Databases", ["MySQL", "PostgreSQL", "MongoDB", "Redis"]],
+          ["Security", ["JWT", "RBAC", "MFA", "Secure Authentication"]],
+          ["Testing and tools", ["JUnit", "Mockito", "Git", "Maven"]],
           [
-            "Testing and tools",
-            ["JUnit", "Mockito", "Git", "Maven", "Jira", "Postman"],
-          ],
-          ["Frontend", ["React.js", "Next.js", "JavaScript"]],
-          [
-            "Generative AI (learning)",
-            ["Prompt engineering", "LLM APIs", "LangChain", "Python"],
+            "AI",
+            [
+              "AI Coding Assistants",
+              "LLM APIs",
+              "Prompt Engineering",
+              "LangChain",
+              "Python",
+              "FAISS",
+            ],
           ],
         ];
+
         var LINKS = {
           mail: "mailto:manojshinde589@gmail.com",
           li: "https://linkedin.com/in/manojkumar-shinde-299747161",
@@ -1016,7 +1013,7 @@
               }),
               h(Card, {
                 t: "RateShield",
-                d: "A Spring Boot API gateway that checks JWTs and enforces tiered rate limits per client. A Redis sliding window runs as an atomic Lua script, so limits hold across gateway instances. Every allow or block decision goes to Kafka, keyed by client to keep order, and feeds a live dashboard.",
+                d: "A Spring Boot API gateway that authenticates with JWT and enforces tiered rate limits per client. A Redis sliding window runs as an atomic Lua script across instances. Allow and block events go to a Kafka topic keyed by client ID and feed a live dashboard.",
                 c: [
                   "Java 17",
                   "Spring Boot",
@@ -1026,13 +1023,19 @@
                   "Docker",
                 ],
                 l: LINKS.gh,
-                delay: 240,
+                delay: 0,
               }),
               h(Card, {
-                t: "GenAI and Multi-Agent Systems",
-                d: "Coursework from Coding Ninjas’ Advanced Certification in GenAI and Multi-Agent Systems(In Progress). I built a scam detection system and prompt-engineered assistants (Food Recipe Analyzer, Tech Support, Fitness Assistant), and completed the Prompt Engineering and API Integration module with a certificate.",
-                c: ["Python", "LLM APIs", "LangChain", "Prompt engineering"],
-                delay: 360,
+                t: "ScamGuard AI (course project)",
+                d: "Classifies messages as scam, not scam or uncertain, with reasoning for each result, using zero-shot, few-shot and ReAct prompting.",
+                c: ["Python", "LLM APIs", "LangChain", "Prompt Engineering"],
+                delay: 120,
+              }),
+              h(Card, {
+                t: "AI Resume and Job Matching (course project)",
+                d: "Matches resumes to job descriptions by meaning using embeddings and vector search, and ranks candidates with confidence scores, strengths, gaps and explanations.",
+                c: ["Python", "Embeddings", "FAISS", "Streamlit"],
+                delay: 240,
               }),
             ),
           );
